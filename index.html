@@ -426,10 +426,44 @@ footer p {
 
 /* ── MOBILE ── */
 @media(max-width: 480px){
-  .nav-btn { padding: 13px 12px; font-size: 0.6rem; letter-spacing: 0.2em; }
-  .menu-item.feat { margin: 0 -12px; padding: 18px 12px; }
-  .body-wrap { padding: 0 16px 60px; }
-  .seasonal-band { margin: 64px -16px 0; }
+  /* nav */
+  .nav-btn { padding: 13px 10px; font-size: 0.58rem; letter-spacing: 0.15em; }
+
+  /* hero cup — scale down on small screens */
+  .coffee-stage { width: 120px; height: 150px; transform: scale(0.78); margin-bottom: 8px; }
+
+  /* hero text */
+  .hero-est { font-size: 0.55rem; letter-spacing: 0.35em; }
+  .hero-cafe { font-size: 0.58rem; letter-spacing: 0.4em; }
+  .hero-tagline { font-size: 0.62rem; letter-spacing: 0.1em; padding: 0 16px; text-align: center; }
+
+  /* body */
+  .body-wrap { padding: 0 14px 60px; }
+  .menu-section { padding-top: 48px; }
+
+  /* item name + badge wrapping on small screens */
+  .item-name { font-size: 1.05rem; }
+  .item-badge { display: block; margin: 4px 0 0; width: fit-content; }
+  .item-price { font-size: 1rem; }
+  .item-desc { font-size: 0.74rem; }
+
+  /* featured rows */
+  .menu-item.feat { margin: 0 -14px; padding: 18px 14px; }
+
+  /* seasonal band */
+  .seasonal-band { margin: 48px -14px 0; padding: 40px 18px; }
+  .seasonal-band p { font-size: 0.72rem; }
+
+  /* footer */
+  footer { padding: 40px 16px 32px; }
+  .foot-name { font-size: 1.5rem; }
+  footer p { font-size: 0.68rem; }
+}
+
+@media(max-width: 360px){
+  .nav-btn { padding: 12px 8px; font-size: 0.55rem; letter-spacing: 0.1em; }
+  .hero-name { font-size: 2.6rem; }
+  .item-name { font-size: 1rem; }
 }
 </style>
 </head>
