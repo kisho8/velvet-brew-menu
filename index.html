@@ -39,7 +39,8 @@ body {
 .hero {
   position: relative;
   height: 100vh;
-  min-height: 580px;
+  min-height: 500px;
+  max-height: 780px;
   background: var(--brown-deep);
   display: flex;
   flex-direction: column;
@@ -712,10 +713,13 @@ function goTo(id) {
 
 function syncNav() {
   const h = nav.offsetHeight;
+  const scrollMid = window.scrollY + window.innerHeight / 2;
   let cur = sections[0];
   sections.forEach(id => {
     const el = document.getElementById(id);
-    if (el && window.scrollY >= el.offsetTop - h - 80) cur = id;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    if (scrollMid >= top - h) cur = id;
   });
   btns.forEach((b, i) => b.classList.toggle('active', sections[i] === cur));
 }
