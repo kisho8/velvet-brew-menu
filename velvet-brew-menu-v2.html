@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Velvet Brew Café — Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --brown-deep:  #1e0f07;
+  --brown-dark:  #2c1810;
+  --brown-mid:   #3d2314;
+  --brown-warm:  #5c3317;
+  --brown-light: #7a4a28;
+  --gold:        #c9a96e;
+  --gold-light:  #e8d5a3;
+  --gold-pale:   #f5ead0;
+  --cream:       #f0e4d0;
+  --cream-light: #faf4eb;
+  --linen:       #fdf9f4;
+  --text-dark:   #1e0f07;
+  --text-mid:    #5c3317;
+  --text-muted:  #9a7550;
+  --divider:     rgba(201,169,110,0.25);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--linen);
+  color: var(--text-dark);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 580px;
+  background: var(--brown-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* warm ambient glow */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 30%, rgba(92,51,23,0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 50% 80%, rgba(201,169,110,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ── CUP SVG ANIMATION ── */
+.coffee-stage {
+  position: relative;
+  width: 160px;
+  height: 200px;
+  margin-bottom: 20px;
+  animation: stageReveal 1.2s 0.3s both;
+}
+
+@keyframes stageReveal {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* liquid fill inside cup */
+.cup-liquid {
+  animation: fillUp 2.8s 0.8s cubic-bezier(0.4,0,0.2,1) forwards;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+}
+@keyframes fillUp {
+  0%   { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+
+/* pour stream */
+.pour-stream {
+  animation: pourIn 2.2s 0.6s ease-in-out forwards;
+  opacity: 0;
+  transform-origin: top center;
+}
+@keyframes pourIn {
+  0%   { opacity: 0; transform: scaleY(0) translateX(0); }
+  15%  { opacity: 1; transform: scaleY(1) translateX(0); }
+  80%  { opacity: 1; transform: scaleY(1) translateX(2px); }
+  100% { opacity: 0; transform: scaleY(0.3) translateX(0); }
+}
+
+/* steam wisps */
+.steam-g { animation: steamAppear 1s 3.2s both; }
+@keyframes steamAppear { from { opacity:0; } to { opacity:1; } }
+
+.s1 { animation: wispRise1 3s 3.4s ease-in-out infinite; }
+.s2 { animation: wispRise2 3s 3.9s ease-in-out infinite; }
+.s3 { animation: wispRise3 3s 3.6s ease-in-out infinite; }
+
+@keyframes wispRise1 {
+  0%   { opacity:0; transform:translateY(0) scaleX(1); }
+  30%  { opacity:0.7; }
+  100% { opacity:0; transform:translateY(-28px) scaleX(1.6); }
+}
+@keyframes wispRise2 {
+  0%   { opacity:0; transform:translateY(0) scaleX(1); }
+  35%  { opacity:0.5; }
+  100% { opacity:0; transform:translateY(-22px) scaleX(1.8); }
+}
+@keyframes wispRise3 {
+  0%   { opacity:0; transform:translateY(0) scaleX(1); }
+  30%  { opacity:0.6; }
+  100% { opacity:0; transform:translateY(-25px) scaleX(1.4); }
+}
+
+/* hero text */
+.hero-text {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero-est {
+  font-size: 0.62rem;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  animation: fadeUp 1s 1.6s both;
+  margin-bottom: 6px;
+}
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 300;
+  color: #fdf4e8;
+  line-height: 0.9;
+  letter-spacing: 0.1em;
+  animation: fadeUp 1s 1.8s both;
+}
+.hero-cafe {
+  font-size: 0.65rem;
+  letter-spacing: 0.55em;
+  color: var(--gold);
+  margin-top: 10px;
+  animation: fadeUp 1s 2s both;
+}
+.hero-rule {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 16px auto;
+  animation: fadeUp 1s 2.2s both;
+}
+.hero-tagline {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  animation: fadeUp 1s 2.4s both;
+}
+.scroll-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: fadeUp 1s 3s both;
+}
+.scroll-cue span {
+  font-size: 0.58rem;
+  letter-spacing: 0.35em;
+  color: var(--text-muted);
+}
+.scroll-line {
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: linePulse 2s ease-in-out infinite;
+}
+@keyframes linePulse {
+  0%,100% { opacity:0.4; transform:scaleY(1); }
+  50%      { opacity:1;   transform:scaleY(1.15); }
+}
+
+/* wave */
+.hero-wave {
+  display: block;
+  background: var(--brown-deep);
+  line-height: 0;
+}
+.hero-wave svg { display:block; width:100%; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ═══════════════════════════════
+   STICKY NAV
+═══════════════════════════════ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--linen);
+  border-bottom: 1px solid var(--divider);
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 12px;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  padding: 15px 18px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  color: var(--text-muted);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 55%;
+  height: 1.5px;
+  background: var(--gold);
+  transition: transform 0.3s ease;
+}
+.nav-btn:hover, .nav-btn.active { color: var(--brown-dark); }
+.nav-btn.active::after, .nav-btn:hover::after { transform: translateX(-50%) scaleX(1); }
+
+/* ═══════════════════════════════
+   MENU BODY
+═══════════════════════════════ */
+.body-wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* section */
+.menu-section { padding-top: 64px; }
+
+.sec-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.sec-tag {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.45em;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--brown-dark);
+  line-height: 1;
+}
+.sec-rule {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 12px auto 0;
+}
+
+/* ── ELEGANT LIST ── */
+.menu-list { display: flex; flex-direction: column; }
+
+.menu-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--divider);
+  position: relative;
+  transition: background 0.2s;
+}
+.menu-item:first-child { border-top: 1px solid var(--divider); }
+
+.item-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--brown-dark);
+  line-height: 1.2;
+  grid-column: 1;
+  grid-row: 1;
+}
+.item-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--gold);
+  grid-column: 2;
+  grid-row: 1;
+  white-space: nowrap;
+  align-self: start;
+  padding-top: 2px;
+}
+.item-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 4px;
+}
+.item-badge {
+  display: inline-block;
+  font-size: 0.55rem;
+  letter-spacing: 0.22em;
+  padding: 2px 7px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 20px;
+  margin-left: 8px;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+
+/* featured row — dark bg */
+.menu-item.feat {
+  background: var(--brown-deep);
+  padding: 20px 16px;
+  margin: 0 -16px;
+  border-bottom: 1px solid rgba(201,169,110,0.15);
+}
+.menu-item.feat:first-child { border-top: 1px solid rgba(201,169,110,0.15); }
+.menu-item.feat .item-name  { color: #fdf4e8; }
+.menu-item.feat .item-desc  { color: rgba(201,169,110,0.6); }
+
+/* ── SEASONAL DARK BAND ── */
+.seasonal-band {
+  background: var(--brown-dark);
+  color: #fdf4e8;
+  padding: 52px 24px;
+  text-align: center;
+  margin: 64px -24px 0;
+  position: relative;
+  overflow: hidden;
+}
+.seasonal-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(92,51,23,0.5) 0%, transparent 68%);
+  pointer-events: none;
+}
+.seasonal-band > * { position: relative; z-index: 1; }
+.seasonal-band .sec-title { color: var(--gold-light); }
+.seasonal-band p {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: rgba(201,169,110,0.65);
+  margin-top: 14px;
+  line-height: 1.9;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--brown-deep);
+  padding: 52px 24px 40px;
+  text-align: center;
+}
+.foot-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+}
+.foot-sub {
+  font-size: 0.6rem;
+  letter-spacing: 0.5em;
+  color: var(--text-muted);
+  margin-top: 4px;
+  margin-bottom: 18px;
+}
+.foot-rule {
+  width: 36px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto 18px;
+}
+footer p {
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  line-height: 2;
+}
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ── MOBILE ── */
+@media(max-width: 480px){
+  .nav-btn { padding: 13px 12px; font-size: 0.6rem; letter-spacing: 0.2em; }
+  .menu-item.feat { margin: 0 -12px; padding: 18px 12px; }
+  .body-wrap { padding: 0 16px 60px; }
+  .seasonal-band { margin: 64px -16px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+
+  <!-- animated coffee cup -->
+  <div class="coffee-stage" style="position:relative;z-index:1;">
+    <svg viewBox="0 0 160 200" width="160" height="200" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+
+      <!-- pour stream from above -->
+      <g class="pour-stream">
+        <path d="M100 0 Q102 30 98 55 Q96 70 95 85" stroke="#c9a96e" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85"/>
+        <ellipse cx="98" cy="86" rx="3" ry="3" fill="#c9a96e" opacity="0.7"/>
+      </g>
+
+      <!-- saucer -->
+      <ellipse cx="80" cy="158" rx="60" ry="10" fill="#3d2314"/>
+      <ellipse cx="80" cy="155" rx="58" ry="8" fill="#5c3317"/>
+
+      <!-- cup body -->
+      <path d="M35 95 Q30 150 50 160 Q80 168 110 160 Q130 150 125 95 Z" fill="#3d2314"/>
+
+      <!-- liquid fill (clipped to cup interior) -->
+      <clipPath id="cupClip">
+        <path d="M38 98 Q34 148 52 158 Q80 165 108 158 Q126 148 122 98 Z"/>
+      </clipPath>
+      <g clip-path="url(#cupClip)">
+        <rect class="cup-liquid" x="34" y="105" width="92" height="60" fill="#5c3317" transform-origin="80 165"/>
+        <!-- coffee surface shimmer -->
+        <ellipse cx="80" cy="107" rx="44" ry="6" fill="#7a4a28" opacity="0.8" style="animation:fillUp 2.8s 0.8s cubic-bezier(0.4,0,0.2,1) forwards;opacity:0;" />
+      </g>
+
+      <!-- cup rim -->
+      <ellipse cx="80" cy="95" rx="45" ry="8" fill="#4a2c1a"/>
+      <ellipse cx="80" cy="93" rx="45" ry="8" fill="#5c3317"/>
+
+      <!-- cup handle -->
+      <path d="M124 110 Q148 110 148 130 Q148 150 124 148" stroke="#3d2314" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M124 110 Q142 110 142 130 Q142 146 124 146" stroke="#5c3317" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+      <!-- gold rim highlight -->
+      <ellipse cx="80" cy="93" rx="45" ry="8" fill="none" stroke="#c9a96e" stroke-width="1.5" opacity="0.6"/>
+
+      <!-- steam wisps -->
+      <g class="steam-g">
+        <path class="s1" d="M62 88 Q58 76 62 64 Q66 52 62 40" stroke="#c9a96e" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.6" transform-origin="62 88"/>
+        <path class="s2" d="M80 85 Q76 73 80 61 Q84 49 80 37" stroke="#c9a96e" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5" transform-origin="80 85"/>
+        <path class="s3" d="M98 88 Q102 76 98 64 Q94 52 98 40" stroke="#c9a96e" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.55" transform-origin="98 88"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- text -->
+  <div class="hero-text" style="position:relative;z-index:1;">
+    <span class="hero-est">EST. &nbsp; 2023</span>
+    <h1 class="hero-name">VELVET<br>BREW</h1>
+    <p class="hero-cafe">C A F É</p>
+    <div class="hero-rule"></div>
+    <p class="hero-tagline">FRESH COFFEE &nbsp;·&nbsp; ARTISAN PASTRIES &nbsp;·&nbsp; MADE WITH LOVE</p>
+  </div>
+
+  <div class="scroll-cue">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="hero-wave">
+  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C480,56 960,0 1440,36 L1440,56 L0,56 Z" fill="#fdf9f4"/>
+    <path d="M0,0 C480,56 960,0 1440,36" fill="none" stroke="#c9a96e" stroke-width="0.7" opacity="0.4"/>
+  </svg>
+</div>
+
+<!-- STICKY NAV -->
+<nav class="nav" id="mainNav">
+  <button class="nav-btn active" onclick="goTo('coffee')">COFFEE</button>
+  <button class="nav-btn" onclick="goTo('cold')">COLD DRINKS</button>
+  <button class="nav-btn" onclick="goTo('pastries')">PASTRIES</button>
+  <button class="nav-btn" onclick="goTo('seasonal')">SEASONAL</button>
+</nav>
+
+<!-- MENU BODY -->
+<div class="body-wrap">
+
+  <!-- HOT COFFEE -->
+  <section class="menu-section reveal" id="coffee">
+    <div class="sec-header">
+      <span class="sec-tag">— HOUSE FAVOURITES —</span>
+      <h2 class="sec-title">Hot Coffee</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="menu-list">
+      <div class="menu-item feat">
+        <span class="item-name">Velvet Espresso <span class="item-badge">SIGNATURE</span></span>
+        <span class="item-price">$4.50</span>
+        <p class="item-desc">Our signature double shot — rich, balanced, with a golden crema that lingers on the palate.</p>
+      </div>
+      <div class="menu-item">
+        <span class="item-name">Flat White</span>
+        <span class="item-price">$5.00</span>
+        <p class="item-desc">Silky microfoam over a ristretto base. Small, strong, and perfectly smooth.</p>
+      </div>
+      <div class="menu-item">
+        <span class="item-name">Cappuccino</span>
+        <span class="item-price">$5.00</span>
+        <p class="item-desc">Classic Italian style — equal parts espresso, steamed milk, and velvety foam.</p>
+      </div>
+      <div class="menu-item">
+        <span class="item-name">Caramel Latte <span class="item-badge">POPULAR</span></span>
+        <span class="item-price">$5.80</span>
+        <p class="item-desc">House espresso with warm steamed milk and a drizzle of house-made caramel.</p>
+      </div>
+      <div class="menu-item">
+        <span class="item-name">Americano</span>
+        <span class="item-price">$4.00</span>
+        <p class="item-desc">Double espresso lengthened with hot water. Clean, bold, unfussy.</p>
+      </div>
+      <div class="menu-item">
+        <span class="item-name">Cortado</span>
+        <span class="item-price">$4.80</span>
+        <p class="item-desc">Equal parts espresso and warm milk — cuts the acidity, keeps the character.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLD DRINKS -->
+  <section class="menu-section reveal" id="cold">
+    <div class="sec-header">
+      <span class="sec-tag">— CHILLED &amp; REFRESHING —</span>
+      <h2 class="sec-title">Cold Drinks</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="menu-list">
+      <div class="menu-item feat">
+        <span class="item-name">Cold Brew <span class="item-badge">SIGNATURE</span></span>
+        <span class="item-price">$6.00</span>
+        <p class="item-desc">Steeped 18 hours in cold water. Smooth, low-acid, with a naturally sweet finish.</p>
+      </div>
+      <div class="menu-item">
+        <span class="item-name">Iced Caramel Latte <span class="item-badge">POPULAR</span></span>
+        <span class="item-price">$6.50</span>
+        <p class="item-desc">Espresso over ice with oat milk and a generous caramel pour.</p>
+      </div>
+      <div class="menu-item">
+        <span class="item-name">Vanilla Cold Foam</span>
+        <span class="item-price">$6.80</span>
+        <p class="item-desc">Cold brew topped with whipped vanilla cold foam and a pinch of cinnamon.</p>
+      </div>
+      <div class="menu-item">
+        <span class="item-name">Iced Matcha Latte</span>
+        <span class="item-price">$6.20</span>
+        <p class="item-desc">Ceremonial grade matcha whisked with oat milk over ice. Earthy and bright.</p>
+      </div>
+      <div class="menu-item">
+        <span class="item-name">Sparkling Brew</span>
+        <span class="item-price">$5.50</span>
+        <p class="item-desc">Cold brew topped with sparkling water and a hint of orange peel.</p>
+      </div>
+      <div class="menu-item">
+        <span class="item-name">Fresh Lemonade</span>
+        <span class="item-price">$4.50</span>
+        <p class="item-desc">Fresh-squeezed with a touch of honey and mint. A perfect non-coffee option.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASTRIES -->
+  <section class="menu-section reveal" id="pastries">
+    <div class="sec-header">
+      <span class="sec-tag">— BAKED FRESH DAILY —</span>
+      <h2 class="sec-title">Artisan Pastries</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="menu-list">
+      <div class="menu-item feat">
+        <span class="item-name">Butter Croissant <span class="item-badge">BESTSELLER</span></span>
+        <span class="item-price">$4.20</span>
+        <p class="item-desc">Laminated dough, 27 layers, all butter. Best enjoyed warm straight from the oven.</p>
+      </div>
+      <div class="menu-item">
+        <span class="item-name">Almond Croissant</span>
+        <span class="item-price">$5.00</span>
+        <p class="item-desc">Twice-baked with almond frangipane and toasted flaked almonds on top.</p>
+      </div>
+      <div class="menu-item">
+        <span class="item-name">Banana Bread</span>
+        <span class="item-price">$4.50</span>
+        <p class="item-desc">Moist, spiced, made with overripe bananas and a walnut crunch topping.</p>
+      </div>
+      <div class="menu-item">
+        <span class="item-name">Cardamom Bun <span class="item-badge">POPULAR</span></span>
+        <span class="item-price">$4.80</span>
+        <p class="item-desc">Swedish-style, lightly spiced, finished with pearl sugar. Pairs perfectly with espresso.</p>
+      </div>
+      <div class="menu-item">
+        <span class="item-name">Chocolate Tart</span>
+        <span class="item-price">$5.50</span>
+        <p class="item-desc">Dark chocolate ganache in a crisp pastry shell. Rich and deeply satisfying.</p>
+      </div>
+      <div class="menu-item">
+        <span class="item-name">Fruit Scone</span>
+        <span class="item-price">$4.00</span>
+        <p class="item-desc">Classic scone with sultanas, served with clotted cream and house-made jam.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEASONAL -->
+  <div class="seasonal-band reveal" id="seasonal">
+    <span class="sec-tag" style="color:var(--gold);">— LIMITED TIME —</span>
+    <h2 class="sec-title">Seasonal Specials</h2>
+    <div class="sec-rule" style="background:var(--gold);"></div>
+    <p>Ask our team for today's seasonal offerings.<br>We rotate specials weekly — always something new to discover.</p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-name">VELVET BREW</div>
+  <div class="foot-sub">C A F É</div>
+  <div class="foot-rule"></div>
+  <p>
+    Mon – Fri &nbsp;·&nbsp; 7:00 AM – 6:00 PM<br>
+    Sat – Sun &nbsp;·&nbsp; 8:00 AM – 5:00 PM<br><br>
+    Prices inclusive of tax &nbsp;·&nbsp; Menu subject to seasonal change
+  </p>
+</footer>
+
+<script>
+const sections = ['coffee','cold','pastries','seasonal'];
+const btns = document.querySelectorAll('.nav-btn');
+const nav = document.getElementById('mainNav');
+
+function goTo(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const offset = nav.offsetHeight + 20;
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+}
+
+function syncNav() {
+  const h = nav.offsetHeight;
+  let cur = sections[0];
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - h - 80) cur = id;
+  });
+  btns.forEach((b, i) => b.classList.toggle('active', sections[i] === cur));
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+
+window.addEventListener('scroll', syncNav, { passive: true });
+</script>
+</body>
+</html>
